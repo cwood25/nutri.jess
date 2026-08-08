@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutri Jéssica Cerqueira — Agendar Consulta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=B612:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#3d1f6b;
+    --purple-deep:#291248;
+    --purple-ink:#1c0d33;
+    --butter:#f5c842;
+    --terra:#c8622a;
+    --lavender:#c4a8f0;
+    --gold:#c49b10;
+    --cream:#faf5ee;
+    --cream-2:#f2e8d0;
+    --ink:#1a1024;
+    --muted:#6d6178;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'B612', system-ui, sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--sans);
+    background:
+      radial-gradient(1000px 640px at 88% -12%, rgba(196,168,240,.24), transparent 60%),
+      radial-gradient(760px 520px at -12% 112%, rgba(245,200,66,.12), transparent 55%),
+      var(--purple-ink);
+    color:var(--ink);
+    min-height:100vh;
+    padding:36px 16px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .container{ width:100%; max-width:472px; }
+
+  /* ---------- mark / citrus-kettlebell logo ---------- */
+  .mark{ width:52px; height:57px; display:block; margin:0 auto; filter:drop-shadow(0 3px 6px rgba(0,0,0,.25)); }
+  .mark .handle{ fill:none; stroke:var(--butter); stroke-width:11; stroke-linecap:round; }
+  .mark .body{ fill:var(--butter); }
+  .mark .ring{ fill:none; stroke:var(--cream); stroke-width:3.5; opacity:.9; }
+  .mark .seg{ stroke:var(--cream); stroke-width:2; opacity:.75; }
+  .mark .core{ fill:var(--cream); opacity:.9; }
+
+  .card{
+    background:var(--cream);
+    border-radius:20px;
+    border:1px solid rgba(245,200,66,.28);
+    box-shadow:0 40px 80px -20px rgba(8,4,18,.55), 0 2px 0 rgba(255,255,255,.5) inset;
+    overflow:hidden;
+    position:relative;
+  }
+
+  .header{
+    background:linear-gradient(158deg, var(--purple) 0%, var(--purple-deep) 78%, var(--purple-ink) 100%);
+    padding:2.3rem 1.5rem 1.7rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  /* faint citrus-wheel watermark — the header's one signature flourish */
+  .header .watermark{
+    position:absolute; top:-64px; right:-64px; width:230px; height:230px;
+    opacity:.08; pointer-events:none;
+  }
+  .header .watermark circle{ fill:none; stroke:var(--cream); }
+  .header .inner{ position:relative; z-index:1; }
+  .header .eyebrow{
+    font-family:var(--sans); font-weight:700; letter-spacing:.4em;
+    font-size:10.5px; color:var(--butter); text-transform:uppercase;
+    margin-top:.9rem;
+  }
+  .header h1{
+    font-family:var(--serif); font-style:italic; font-weight:600;
+    font-size:33px; color:var(--cream); margin:.18rem 0 .7rem; line-height:1;
+    letter-spacing:-.005em;
+  }
+  .header .rule{ width:30px; height:2px; background:var(--butter); margin:0 auto .7rem; border-radius:2px; opacity:.85; }
+  .header .subtitle{
+    font-size:12.5px; color:var(--lavender); line-height:1.55; max-width:300px;
+    margin:0 auto;
+  }
+
+  /* ---------- progress ---------- */
+  .progress-wrap{ padding:16px 1.5rem 0; background:var(--cream); }
+  .progress-label{
+    font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--gold);
+    text-transform:uppercase; margin-bottom:7px; display:flex; justify-content:space-between;
+  }
+  .progress-track{ height:4px; background:var(--cream-2); border-radius:99px; overflow:hidden; }
+  .progress-fill{
+    height:100%; background:linear-gradient(90deg, var(--terra), var(--butter));
+    border-radius:99px; transition:width .5s var(--ease);
+    box-shadow:0 0 8px rgba(200,98,42,.35);
+  }
+
+  .content{ padding:1.6rem 1.5rem; min-height:190px; position:relative; }
+
+  .step{ display:none; }
+  .step.active{ display:block; }
+  .step.slide-in{ animation:slideUp .42s var(--ease); }
+  @keyframes slideUp{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* welcome step */
+  .welcome p{ font-size:14.5px; color:var(--muted); line-height:1.7; margin-bottom:1.5rem; }
+  .welcome .lead{
+    font-family:var(--serif); font-style:italic; font-weight:600; color:var(--purple);
+    font-size:22px; line-height:1.32; margin-bottom:1rem;
+  }
+
+  .q-label{
+    font-family:var(--serif); font-style:italic; font-weight:600;
+    font-size:21px; color:var(--purple); margin-bottom:1.1rem; line-height:1.3;
+  }
+  .q-label .required{ color:var(--terra); font-style:normal; font-family:var(--sans); font-size:16px; }
+
+  .form-group input[type="text"],
+  .form-group input[type="tel"],
+  .form-group input[type="date"]{
+    width:100%; padding:13px 15px; border:1.5px solid var(--cream-2); border-radius:10px;
+    font-size:15px; font-family:var(--sans); background:#fff; color:var(--ink);
+    transition:border-color .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .form-group input::placeholder{ color:#b7add0; }
+  .form-group input:focus{
+    outline:none; border-color:var(--terra);
+    box-shadow:0 0 0 4px rgba(200,98,42,.13);
+  }
+  .form-group input.error{ border-color:#c0392b; }
+  .form-group input.error:focus{ box-shadow:0 0 0 4px rgba(192,57,43,.13); }
+  .error-message{ font-size:12px; color:#c0392b; margin-top:7px; min-height:14px; }
+
+  /* suggestion chips for objetivo */
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:.85rem; }
+  .chip{
+    border:1.5px solid var(--cream-2); background:#fff; color:var(--purple);
+    border-radius:999px; padding:8px 15px; font-size:12px; font-weight:700;
+    letter-spacing:.02em; font-family:var(--sans); cursor:pointer;
+    transition:border-color .2s var(--ease), background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .chip:hover{ border-color:var(--terra); }
+  .chip:focus-visible{ outline:2px solid var(--terra); outline-offset:2px; }
+  .chip.selected{
+    background:linear-gradient(135deg, var(--terra), var(--gold)); border-color:transparent; color:#fff;
+    box-shadow:0 4px 12px rgba(200,98,42,.3);
+  }
+
+  .obs-note{
+    margin-top:1.2rem; padding:.9rem 1.05rem; border-left:3px solid var(--terra);
+    background:#fff8f0; border-radius:0 10px 10px 0;
+    font-size:12px; font-style:italic; color:#8a5a2e; line-height:1.55;
+  }
+
+  /* info + agreement (final step) */
+  .info-box{
+    background:#fff8f0; border-left:3px solid var(--gold); border-radius:0 10px 10px 0;
+    padding:1.05rem 1.1rem; margin-bottom:1.3rem;
+  }
+  .info-box .h{
+    font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:.65rem;
+  }
+  .info-box ul{ list-style:none; margin:0; padding:0; font-size:12.5px; color:#8a6a2e; line-height:1.75; }
+  .info-box li{ padding-left:19px; position:relative; }
+  .info-box li:before{ content:"✓"; position:absolute; left:0; color:var(--terra); font-weight:700; }
+
+  .agreement{
+    background:#f6f2fb; border-left:3px solid var(--lavender); border-radius:0 10px 10px 0;
+    padding:1.05rem 1.1rem; margin-bottom:.4rem;
+  }
+  .agreement p{ font-size:12px; color:var(--muted); margin-bottom:.8rem; line-height:1.6; }
+  .checkbox-wrapper{ display:flex; gap:10px; align-items:flex-start; }
+  .checkbox-wrapper input{ width:18px; height:18px; margin-top:2px; accent-color:var(--purple); flex-shrink:0; cursor:pointer; }
+  .checkbox-wrapper label{ font-size:12.5px; color:var(--ink); line-height:1.45; cursor:pointer; }
+
+  /* nav buttons */
+  .nav-row{ display:flex; gap:10px; margin-top:1.6rem; }
+  .btn{
+    flex:1; padding:13px; border:none; border-radius:10px; font-size:14px; font-weight:700;
+    font-family:var(--sans); cursor:pointer; transition:transform .15s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+  }
+  .btn:active{ transform:scale(.98); }
+  .btn:focus-visible{ outline:2px solid var(--terra); outline-offset:2px; }
+  .btn-primary{
+    background:linear-gradient(150deg, var(--purple), var(--purple-deep));
+    color:var(--cream); box-shadow:0 8px 18px -6px rgba(61,31,107,.55);
+  }
+  .btn-primary:hover{ box-shadow:0 10px 22px -6px rgba(61,31,107,.65); transform:translateY(-1px); }
+  .btn-ghost{ background:transparent; color:var(--purple); border:1.5px solid var(--cream-2); flex:0 0 92px; }
+  .btn-ghost:hover{ border-color:var(--lavender); background:#f9f6fd; }
+  .btn-submit{
+    background:linear-gradient(135deg, var(--terra), var(--gold));
+    color:#fff; box-shadow:0 8px 18px -6px rgba(200,98,42,.55);
+  }
+  .btn-submit:hover{ box-shadow:0 10px 22px -6px rgba(200,98,42,.65); transform:translateY(-1px); }
+
+  .footer{
+    padding:1.15rem 1.5rem 1.5rem; text-align:center; font-size:11.5px; color:#a99cb5;
+    border-top:1px solid var(--cream-2);
+  }
+  .footer .contacts{ display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .footer .dot{ color:var(--cream-2); }
+  .footer a{ color:var(--terra); text-decoration:none; font-weight:700; }
+  .footer a:hover{ text-decoration:underline; }
+
+  /* success */
+  .success{ display:none; padding:2.6rem 1.6rem 2.4rem; text-align:center; }
+  .success.show{ display:block; animation:slideUp .5s var(--ease); }
+  .success .glow{
+    width:110px; height:110px; margin:0 auto 1.1rem; border-radius:50%;
+    background:radial-gradient(circle, rgba(245,200,66,.35), transparent 68%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .success .mark{ width:56px; height:62px; }
+  .success h2{ font-family:var(--serif); font-style:italic; font-weight:600; font-size:25px; color:var(--purple); margin-bottom:.65rem; }
+  .success p{ font-size:13.5px; color:var(--muted); line-height:1.65; margin-bottom:1.6rem; max-width:300px; margin-left:auto; margin-right:auto; }
+  .whatsapp-btn{
+    display:inline-block; padding:13px 28px; background:#25d366; color:#fff; text-decoration:none;
+    border-radius:10px; font-size:14px; font-weight:700; border:none; cursor:pointer; font-family:var(--sans);
+    box-shadow:0 8px 18px -6px rgba(37,211,102,.5); transition:transform .15s var(--ease), box-shadow .2s var(--ease);
+  }
+  .whatsapp-btn:hover{ background:#20ba58; transform:translateY(-1px); }
+
+  @media (max-width:400px){
+    .header h1{ font-size:29px; }
+    .content{ padding:1.35rem 1.25rem; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .step.slide-in, .success.show{ animation:none; }
+    .btn, .chip, .whatsapp-btn{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+
+    <div class="header">
+      <svg class="watermark" viewBox="0 0 200 220" aria-hidden="true">
+        <circle cx="100" cy="150" r="60"></circle>
+        <path d="M100 90 L100 210 M42 150 L158 150 M60 105 L140 195 M140 105 L60 195"></path>
+      </svg>
+      <div class="inner">
+        <svg class="mark" viewBox="0 0 200 220" aria-hidden="true">
+          <path class="handle" d="M68 78 C58 32 142 32 132 78"></path>
+          <circle class="body" cx="100" cy="150" r="60"></circle>
+          <circle class="ring" cx="100" cy="150" r="46"></circle>
+          <path class="seg" d="M100 104 L100 196 M54 150 L146 150 M67 117 L133 183 M133 117 L67 183"></path>
+          <circle class="core" cx="100" cy="150" r="5"></circle>
+        </svg>
+        <div class="eyebrow">Nutri</div>
+        <h1>Jéssica Cerqueira</h1>
+        <div class="rule"></div>
+        <div class="subtitle">Especialista em Emagrecimento, Hipertrofia e Performance no Esporte</div>
+      </div>
+    </div>
+
+    <div id="debugError" style="display:none; background:#c0392b; color:#fff; font-size:12px; padding:10px 16px; text-align:center;"></div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-label"><span id="progressText">Passo 1 de 5</span><span></span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+    </div>
+
+    <div class="content">
+      <form id="consultationForm">
+
+        <!-- Step 0: boas-vindas -->
+        <div class="step active" data-step="0">
+          <div class="welcome">
+            <p class="lead">Acompanhamento nutricional 100% online, para Brasil e o mundo.</p>
+            <p>Consultoria focada em emagrecimento saudável, ganho de massa muscular e performance esportiva. Leva menos de um minuto para responder — e logo depois eu (ou meu time) já entro em contato pelo WhatsApp.</p>
+          </div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-primary" data-next>Vamos começar</button>
+          </div>
+        </div>
+
+        <!-- Step 1: nome -->
+        <div class="step" data-step="1">
+          <div class="q-label">Qual o seu nome? <span class="required">*</span></div>
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Seu nome completo">
+            <div class="error-message" id="nameError"></div>
+          </div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Voltar</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- Step 2: whatsapp -->
+        <div class="step" data-step="2">
+          <div class="q-label">Qual o seu WhatsApp (com DDD)? <span class="required">*</span></div>
+          <div class="form-group">
+            <input type="tel" id="whatsapp" placeholder="(11) 99999-9999">
+            <div class="error-message" id="whatsappError"></div>
+          </div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Voltar</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- Step 3: data de nascimento -->
+        <div class="step" data-step="3">
+          <div class="q-label">Data de nascimento <span class="required">*</span></div>
+          <div class="form-group">
+            <input type="date" id="birthDate">
+            <div class="error-message" id="birthDateError"></div>
+          </div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Voltar</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- Step 4: objetivo da consulta -->
+        <div class="step" data-step="4">
+          <div class="q-label">Qual o objetivo da sua consulta? <span class="required">*</span></div>
+          <div class="form-group">
+            <input type="text" id="objetivo" placeholder="Escreva ou escolha uma opção abaixo">
+            <div class="error-message" id="objetivoError"></div>
+          </div>
+          <div class="chips" id="objetivoChips">
+            <button type="button" class="chip" data-value="Emagrecimento">Emagrecimento</button>
+            <button type="button" class="chip" data-value="Hipertrofia">Hipertrofia</button>
+            <button type="button" class="chip" data-value="Performance esportiva">Performance esportiva</button>
+            <button type="button" class="chip" data-value="Outro">Outro</button>
+          </div>
+          <div class="obs-note">Obs: a nutricionista Jéssica Cerqueira não realiza atendimento no público materno infantil.</div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Voltar</button>
+            <button type="button" class="btn btn-primary" data-next>Continuar</button>
+          </div>
+        </div>
+
+        <!-- Step 5: informações + acordo -->
+        <div class="step" data-step="5">
+          <div class="info-box">
+            <div class="h">Informações importantes</div>
+            <ul>
+              <li>O pagamento é feito no momento do agendamento</li>
+              <li>Não trabalho com convênio, mas emito recibo para reembolso</li>
+              <li>Consultas 100% online para Brasil e Mundo</li>
+              <li>Os valores serão informados após o primeiro contato</li>
+            </ul>
+          </div>
+          <div class="agreement">
+            <p>Ao enviar este formulário, eu ou meu time comercial entraremos em contato para esclarecer dúvidas e informar as datas disponíveis para agendamento via WhatsApp ou ligação.</p>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="agreed">
+              <label for="agreed">Sim, estou de acordo e autorizo o contato</label>
+            </div>
+            <div class="error-message" id="agreedError"></div>
+          </div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-ghost" data-back>Voltar</button>
+            <button type="submit" class="btn btn-submit">Agendar consulta</button>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="success" id="successMessage">
+        <div class="glow">
+          <svg class="mark" viewBox="0 0 200 220" aria-hidden="true">
+            <path class="handle" d="M68 78 C58 32 142 32 132 78"></path>
+            <circle class="body" cx="100" cy="150" r="60"></circle>
+            <circle class="ring" cx="100" cy="150" r="46"></circle>
+            <path class="seg" d="M100 104 L100 196 M54 150 L146 150 M67 117 L133 183 M133 117 L67 183"></path>
+            <circle class="core" cx="100" cy="150" r="5"></circle>
+          </svg>
+        </div>
+        <h2>Formulário enviado!</h2>
+        <p>Em breve nosso time entrará em contato. Se o WhatsApp não abrir automaticamente, toque no botão abaixo.</p>
+        <button class="whatsapp-btn" id="whatsappBtn">Abrir WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="contacts">
+        <a href="mailto:jessicaa.cerqueira@gmail.com">jessicaa.cerqueira@gmail.com</a>
+        <span class="dot">•</span>
+        <a href="https://instagram.com/nutjessicacerqueira" target="_blank" rel="noopener">@nutjessicacerqueira</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Número de WhatsApp da Jéssica (destino do agendamento)
+  const JESSICA_WHATSAPP = "5571981470809";
+
+  // Cole aqui a chave gratuita do web3forms.com (veja instruções) para os
+  // leads também caírem automaticamente no seu e-mail / painel do Web3Forms.
+  const WEB3FORMS_KEY = "c9f55e27-5e93-41ff-bb4b-028a16eac2ae";
+
+  const form = document.getElementById('consultationForm');
+  const steps = Array.from(form.querySelectorAll('.step'));
+  const totalQuestionSteps = 5; // passos 1 a 5 (exclui a tela de boas-vindas)
+  const progressWrap = document.getElementById('progressWrap');
+  const progressFill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+  const successMessage = document.getElementById('successMessage');
+  const whatsappBtn = document.getElementById('whatsappBtn');
+
+  let current = 0;
+
+  function updateProgress(){
+    if(current === 0){
+      progressWrap.style.visibility = 'hidden';
+      return;
+    }
+    progressWrap.style.visibility = 'visible';
+    progressText.textContent = `Passo ${current} de ${totalQuestionSteps}`;
+    progressFill.style.width = `${(current / totalQuestionSteps) * 100}%`;
+  }
+
+  function showStep(index){
+    steps.forEach((s, i) => {
+      s.classList.toggle('active', i === index);
+    });
+    const el = steps[index];
+    el.classList.remove('slide-in');
+    void el.offsetWidth;
+    el.classList.add('slide-in');
+    current = index;
+    updateProgress();
+  }
+
+  function clearError(id){
+    const el = document.getElementById(id);
+    if(el) el.textContent = '';
+  }
+
+  function setError(id, msg, inputId){
+    const el = document.getElementById(id);
+    if(el) el.textContent = msg;
+    if(inputId){
+      const input = document.getElementById(inputId);
+      if(input) input.classList.add('error');
+    }
+  }
+
+  function validateStep(index){
+    if(index === 1){
+      clearError('nameError');
+      const name = document.getElementById('name');
+      name.classList.remove('error');
+      if(!name.value.trim()){ setError('nameError','Nome é obrigatório','name'); return false; }
+    }
+    if(index === 2){
+      clearError('whatsappError');
+      const wa = document.getElementById('whatsapp');
+      wa.classList.remove('error');
+      if(!wa.value.trim()){ setError('whatsappError','WhatsApp é obrigatório','whatsapp'); return false; }
+    }
+    if(index === 3){
+      clearError('birthDateError');
+      const bd = document.getElementById('birthDate');
+      bd.classList.remove('error');
+      if(!bd.value){ setError('birthDateError','Data de nascimento é obrigatória','birthDate'); return false; }
+    }
+    if(index === 4){
+      clearError('objetivoError');
+      const objetivo = document.getElementById('objetivo');
+      objetivo.classList.remove('error');
+      if(!objetivo.value.trim()){ setError('objetivoError','Conte pra gente o objetivo da consulta','objetivo'); return false; }
+    }
+    return true;
+  }
+
+  document.querySelectorAll('#objetivoChips .chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const objetivo = document.getElementById('objetivo');
+      objetivo.value = chip.dataset.value;
+      objetivo.classList.remove('error');
+      clearError('objetivoError');
+      document.querySelectorAll('#objetivoChips .chip').forEach((c) => c.classList.remove('selected'));
+      chip.classList.add('selected');
+    });
+  });
+
+  // listeners diretos em cada botão (mais confiável do que delegação por clique no form)
+  document.querySelectorAll('[data-next]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const stepEl = btn.closest('.step');
+      const idx = steps.indexOf(stepEl);
+      if (validateStep(idx)) {
+        showStep(idx + 1);
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-back]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const stepEl = btn.closest('.step');
+      const idx = steps.indexOf(stepEl);
+      showStep(idx - 1);
+    });
+  });
+
+  // mostra qualquer erro de execução direto na tela, sem precisar do console
+  window.addEventListener('error', (e) => {
+    const el = document.getElementById('debugError');
+    if (el) {
+      el.style.display = 'block';
+      el.textContent = 'Erro: ' + e.message + ' (linha ' + e.lineno + ')';
+    }
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    clearError('agreedError');
+    const agreed = document.getElementById('agreed').checked;
+    if(!agreed){
+      setError('agreedError','Você deve concordar com as condições');
+      return;
+    }
+
+    const name = document.getElementById('name').value.trim();
+    const whatsapp = document.getElementById('whatsapp').value.trim();
+    const birthDate = document.getElementById('birthDate').value;
+    const objetivo = document.getElementById('objetivo').value.trim();
+
+    form.style.display = 'none';
+    progressWrap.style.display = 'none';
+    successMessage.classList.add('show');
+
+    if (WEB3FORMS_KEY) {
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: 'Novo lead — agendamento de consulta',
+          nome: name,
+          whatsapp: whatsapp,
+          data_nascimento: birthDate,
+          objetivo: objetivo
+        })
+      }).catch(() => {}); // best-effort: não bloqueia o agendamento se o envio falhar
+    }
+
+    const message = `Olá! Gostaria de agendar uma consulta.\nNome: ${name}\nWhatsApp: ${whatsapp}\nData de nascimento: ${birthDate}\nObjetivo: ${objetivo}`;
+    const whatsappUrl = `https://wa.me/${JESSICA_WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+    whatsappBtn.onclick = () => window.open(whatsappUrl, '_blank');
+    setTimeout(() => { window.open(whatsappUrl, '_blank'); }, 1800);
+  });
+
+  updateProgress();
+</script>
+</body>
+</html>
